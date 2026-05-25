@@ -17,6 +17,9 @@ app-icon.png
 # Mot de passe de la clé de signature updater (JAMAIS committer)
 .tauri-signing-password
 
+# Notes locales (instructions de setup, etc.)
+NEXT-STEPS.local.md
+
 # Tooling
 *.tsbuildinfo
 *.local
