@@ -1,7 +1,7 @@
 {
   "$schema": "../node_modules/@tauri-apps/cli/config.schema.json",
   "productName": "Tablator",
-  "version": "0.1.1",
+  "version": "0.1.2",
   "identifier": "com.hugozerbib.tablator",
   "build": {
     "frontendDist": "../dist",
@@ -27,6 +27,7 @@
   },
   "bundle": {
     "active": true,
+    "createUpdaterArtifacts": true,
     "targets": ["dmg", "app", "nsis", "msi"],
     "category": "Productivity",
     "shortDescription": "Plan de table de mariage",
