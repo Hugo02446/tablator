@@ -1,0 +1,73 @@
+name: Release
+
+# Déclenché sur push d'un tag v* (ex: v0.1.0) ou manuellement.
+on:
+  push:
+    tags:
+      - 'v*'
+  workflow_dispatch:
+
+jobs:
+  build:
+    permissions:
+      contents: write
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - platform: macos-latest
+            args: --target universal-apple-darwin
+          - platform: windows-latest
+            args: ''
+
+    runs-on: ${{ matrix.platform }}
+
+    steps:
+      - name: Checkout du code
+        uses: actions/checkout@v4
+
+      - name: Setup Node 20
+        uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+          cache: 'npm'
+
+      - name: Setup Rust (stable)
+        uses: dtolnay/rust-toolchain@stable
+        with:
+          # Sur macOS on construit un binaire universel (Intel + Apple Silicon)
+          targets: ${{ matrix.platform == 'macos-latest' && 'aarch64-apple-darwin,x86_64-apple-darwin' || '' }}
+
+      - name: Cache des artefacts Rust (src-tauri/target)
+        uses: swatinem/rust-cache@v2
+        with:
+          workspaces: src-tauri
+
+      - name: Installer les dépendances npm
+        run: npm ci
+
+      - name: Build Tauri + génération latest.json signé
+        uses: tauri-apps/tauri-action@v0
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          TAURI_SIGNING_PRIVATE_KEY: ${{ secrets.TAURI_SIGNING_PRIVATE_KEY }}
+          TAURI_SIGNING_PRIVATE_KEY_PASSWORD: ${{ secrets.TAURI_SIGNING_PRIVATE_KEY_PASSWORD }}
+        with:
+          tagName: ${{ github.ref_name }}
+          releaseName: 'Tablator ${{ github.ref_name }}'
+          releaseBody: |
+            ## Installation
+
+            - **macOS** : télécharger le `.dmg`, l'ouvrir, glisser Tablator vers Applications.
+              Première ouverture : clic-droit sur l'app → « Ouvrir » (l'app n'est pas signée Apple).
+
+            - **Windows** : télécharger le `.msi` ou `.exe`, l'exécuter.
+              Première ouverture : SmartScreen → « Plus d'infos » → « Exécuter quand même ».
+
+            ## Mise à jour automatique
+            Les versions installées vérifient les nouvelles releases et proposent la maj
+            à chaque lancement. Intégrité garantie par signature ed25519.
+          releaseDraft: false
+          prerelease: false
+          includeUpdaterJson: true
+          args: ${{ matrix.args }}

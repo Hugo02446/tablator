@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 1024" width="1024" height="1024">
+  <!-- Fond arrondi crème, palette de l'app -->
+  <rect width="1024" height="1024" rx="200" fill="#fffdf8"/>
+
+  <!-- Silhouette de chaise vue de côté, en doré (#8a6a37) -->
+  <g stroke="#8a6a37" stroke-width="64" stroke-linecap="round" stroke-linejoin="round" fill="none">
+    <!-- Pied arrière + dossier (ligne verticale continue) -->
+    <line x1="304" y1="208" x2="304" y2="864"/>
+    <!-- Barreau supérieur du dossier -->
+    <line x1="304" y1="288" x2="720" y2="288"/>
+    <!-- Barreau central du dossier -->
+    <line x1="304" y1="408" x2="720" y2="408"/>
+    <!-- Assise -->
+    <line x1="304" y1="608" x2="768" y2="608"/>
+    <!-- Pied avant -->
+    <line x1="720" y1="608" x2="720" y2="864"/>
+  </g>
+</svg>

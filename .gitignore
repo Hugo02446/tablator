@@ -1,0 +1,26 @@
+# Dépendances et build
+node_modules/
+dist/
+
+# Tauri
+src-tauri/target/
+src-tauri/gen/
+src-tauri/Cargo.lock
+
+# Données utilisateur — ne JAMAIS committer
+tablator-data.json
+tablator-backups/
+
+# Source de l'icône (pas besoin de la committer)
+app-icon.png
+
+# Mot de passe de la clé de signature updater (JAMAIS committer)
+.tauri-signing-password
+
+# Tooling
+*.tsbuildinfo
+*.local
+
+# OS
+.DS_Store
+Thumbs.db
