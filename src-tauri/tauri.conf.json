@@ -46,7 +46,7 @@
     "updater": {
       "active": true,
       "endpoints": [
-        "https://github.com/hugozerbib/tablator/releases/latest/download/latest.json"
+        "https://github.com/Hugo02446/tablator/releases/latest/download/latest.json"
       ],
       "dialog": false,
       "pubkey": "dW50cnVzdGVkIGNvbW1lbnQ6IG1pbmlzaWduIHB1YmxpYyBrZXk6IDE2RTE5MkM1RUE5NTY3ODgKUldTSVo1WHF4WkxoRnBlMFFDVVJuSWlQcXBuTmx5M1YwUkJnVDZ3VC9ZcklaUU1zcVErLzZxQjgK"

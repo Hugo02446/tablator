@@ -4,7 +4,7 @@ Application desktop locale pour gérer un plan de table de mariage. Liste d'invi
 
 ## Télécharger
 
-Va sur [la dernière Release](https://github.com/hugozerbib/tablator/releases/latest) et choisis :
+Va sur [la dernière Release](https://github.com/Hugo02446/tablator/releases/latest) et choisis :
 
 - **macOS** : `Tablator_x.y.z_aarch64.dmg` (ou `universal.dmg`)
 - **Windows** : `Tablator_x.y.z_x64-setup.exe` ou `Tablator_x.y.z_x64_en-US.msi`

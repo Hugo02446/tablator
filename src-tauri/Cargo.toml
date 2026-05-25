@@ -4,7 +4,7 @@ version = "0.1.0"
 description = "Plan de table de mariage"
 authors = ["Hugo Zerbib"]
 license = "MIT"
-repository = "https://github.com/hugozerbib/tablator"
+repository = "https://github.com/Hugo02446/tablator"
 edition = "2021"
 rust-version = "1.77.2"
 
