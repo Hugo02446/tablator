@@ -1,6 +1,6 @@
 [package]
 name = "tablator"
-version = "0.1.0"
+version = "0.1.1"
 description = "Plan de table de mariage"
 authors = ["Hugo Zerbib"]
 license = "MIT"

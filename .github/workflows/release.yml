@@ -15,8 +15,11 @@ jobs:
       fail-fast: false
       matrix:
         include:
+          # arm64 natif (macos-latest = Apple Silicon runner). Couvre 99 % des
+          # Macs récents. NB: pas de --target universal-apple-darwin → bug
+          # de nommage tauri-action qui empêche d'uploader le .sig + latest.json.
           - platform: macos-latest
-            args: --target universal-apple-darwin
+            args: ''
           - platform: windows-latest
             args: ''
 
@@ -34,9 +37,6 @@ jobs:
 
       - name: Setup Rust (stable)
         uses: dtolnay/rust-toolchain@stable
-        with:
-          # Sur macOS on construit un binaire universel (Intel + Apple Silicon)
-          targets: ${{ matrix.platform == 'macos-latest' && 'aarch64-apple-darwin,x86_64-apple-darwin' || '' }}
 
       - name: Cache des artefacts Rust (src-tauri/target)
         uses: swatinem/rust-cache@v2
